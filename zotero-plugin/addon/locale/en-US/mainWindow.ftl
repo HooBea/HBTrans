@@ -1,0 +1,12 @@
+menu-root =
+    .label = HBTrans Translate PDF
+menu-mode-fixed =
+    .label = Translate to Fixed-Layout PDF
+menu-mode-reflow-bilingual =
+    .label = Translate to Reflow Bilingual PDF
+menu-mode-bilingual-side =
+    .label = Translate to Side-by-Side Bilingual PDF
+menu-mode-reflow-translated =
+    .label = Translate to Reflow Translated PDF
+menu-quick-default =
+    .label = Quick Translate with Default Settings

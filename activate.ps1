@@ -1,0 +1,10 @@
+﻿$env:MINERU_MODEL_SOURCE = "modelscope"
+& "$PSScriptRoot\.venv\Scripts\Activate.ps1"
+Write-Host "MinerU 4.4.0 + PDF 翻译排版环境已激活 (hoobea.cn / minimax-m4)" -ForegroundColor Green
+Write-Host "常用命令:"
+Write-Host "  1) 命令行一键翻译 + 双轨排版:"
+Write-Host "     python $PSScriptRoot\translate.py your_paper.pdf"
+Write-Host "  2) 启动本地网页工作台 (http://127.0.0.1:7866):"
+Write-Host "     python $PSScriptRoot\webui.py"
+Write-Host "  3) 仅运行 MinerU 解析:"
+Write-Host "     mineru-kit parse your_paper.pdf -o out_dir --tier standard --format zip"

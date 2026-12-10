@@ -1,0 +1,12 @@
+menu-root =
+    .label = HBTrans 翻译 PDF
+menu-mode-fixed =
+    .label = 翻译为原版排版中文 PDF
+menu-mode-reflow-bilingual =
+    .label = 翻译为流式双语重排 PDF
+menu-mode-bilingual-side =
+    .label = 翻译为左右对照双语 PDF
+menu-mode-reflow-translated =
+    .label = 翻译为流式纯译文 PDF
+menu-quick-default =
+    .label = 使用默认设置快速翻译

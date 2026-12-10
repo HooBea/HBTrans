@@ -1,0 +1,11 @@
+pref("serverUrl", "http://127.0.0.1:18765");
+pref("apiToken", "");
+pref("defaultMode", "fixed");
+pref("targetLang", "简体中文");
+pref("skipReferences", true);
+pref("ocrMode", "auto");
+pref("attachMode", "import");
+pref("linkDir", "");
+pref("autoOpen", true);
+pref("autoTag", "HBTrans已翻译");
+pref("attachNote", false);

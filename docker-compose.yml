@@ -1,0 +1,56 @@
+services:
+  hbtrans:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hbtrans-server:1.0.0
+    container_name: hbtrans-server
+    restart: unless-stopped
+    ports:
+      - "${HBTRANS_PORT:-18765}:18765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HBTRANS_HOST: "0.0.0.0"
+      HBTRANS_PORT: "18765"
+      HBTRANS_DATA_DIR: "/app/data"
+      HBTRANS_ALLOW_LOCAL_PATH: "${HBTRANS_ALLOW_LOCAL_PATH:-false}"
+      HBTRANS_API_TOKEN: "${HBTRANS_API_TOKEN:-}"
+      HBTRANS_CORS_ORIGINS: "${HBTRANS_CORS_ORIGINS:-*}"
+      HBTRANS_MAX_UPLOAD_MB: "${HBTRANS_MAX_UPLOAD_MB:-100}"
+      HBTRANS_MAX_CONCURRENT_JOBS: "${HBTRANS_MAX_CONCURRENT_JOBS:-1}"
+      HBTRANS_JOB_TTL_HOURS: "${HBTRANS_JOB_TTL_HOURS:-72}"
+      HBTRANS_FONT_DIR: "${HBTRANS_FONT_DIR:-/usr/share/fonts}"
+      MINERU_MODEL_SOURCE: "${MINERU_MODEL_SOURCE:-modelscope}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-https://hoobea.cn/v1}"
+      LLM_MODEL: "${LLM_MODEL:-minimax-m4}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      TARGET_LANG: "${TARGET_LANG:-简体中文}"
+      LLM_CONCURRENCY: "${LLM_CONCURRENCY:-4}"
+      LLM_TEMPERATURE: "${LLM_TEMPERATURE:-0.2}"
+      LLM_TIMEOUT: "${LLM_TIMEOUT:-180}"
+      LLM_AUTO_GLOSSARY: "${LLM_AUTO_GLOSSARY:-true}"
+    volumes:
+      # Persistent SQLite task DB, server_config.json, global_glossary.json, cache & outputs
+      - ./data:/app/data
+      # Persistent MinerU models so container rebuilds do not re-download weights
+      # Tip: replace with `./mineru_models:/root/.mineru` to use a host bind mount
+      - mineru_models:/root/.mineru
+    # Comment out `deploy` block below when deploying on a CPU-only machine
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:18765/api/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+
+volumes:
+  mineru_models:

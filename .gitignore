@@ -1,0 +1,59 @@
+# ==============================================================================
+# HBTrans Monorepo .gitignore
+# ==============================================================================
+
+# --- Secrets & local environment files (NEVER commit) ---
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Python virtual environments & bytecode ---
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Runtime data, SQLite databases, caches & logs ---
+/data/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+/webui_jobs/
+/logs/
+*.log
+
+# --- Local PDF samples & visual comparison outputs ---
+/sample/
+/test_sample/
+
+# --- Node.js / Electron Desktop build & release outputs ---
+# NOTE: desktop/build/ holds app icons (icon.png, icon.ico, tray.png) and MUST stay tracked.
+**/node_modules/
+/desktop/dist/
+/desktop/dist-electron/
+/desktop/release/
+*.tsbuildinfo
+
+# --- Zotero plugin build, dev sandbox & packaged XPI ---
+/zotero-plugin/.scaffold/
+/zotero-plugin/.zotero-dev/
+/zotero-plugin/build/
+/zotero-plugin/logs/
+*.xpi
+
+# --- OS & editor noise ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo

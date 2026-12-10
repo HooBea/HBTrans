@@ -1,0 +1,224 @@
+<linkset>
+  <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+</linkset>
+<groupbox
+  onload="Zotero.__addonInstance__.hooks.onPrefsEvent('load', { window })"
+>
+  <label><html:h2 data-l10n-id="pref-section-server"></html:h2></label>
+  <html:p
+    data-l10n-id="pref-server-desc"
+    style="margin: 0 0 8px 0; opacity: 0.78; font-size: 0.92em"
+  ></html:p>
+  <html:div
+    style="
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 12px;
+      align-items: center;
+    "
+  >
+    <html:label
+      for="zotero-prefpane-__addonRef__-serverUrl"
+      data-l10n-id="pref-server-url"
+    ></html:label>
+    <html:input
+      type="url"
+      id="zotero-prefpane-__addonRef__-serverUrl"
+      preference="serverUrl"
+      placeholder="http://127.0.0.1:18765"
+      style="width: 100%; box-sizing: border-box"
+    />
+
+    <html:label
+      for="zotero-prefpane-__addonRef__-apiToken"
+      data-l10n-id="pref-api-token"
+    ></html:label>
+    <html:div style="display: flex; gap: 6px; align-items: center">
+      <html:input
+        type="password"
+        id="zotero-prefpane-__addonRef__-apiToken"
+        preference="apiToken"
+        data-l10n-id="pref-api-token-input"
+        style="flex: 1; box-sizing: border-box"
+      />
+      <html:button
+        type="button"
+        id="zotero-prefpane-__addonRef__-toggleToken"
+        data-l10n-id="pref-token-show"
+        style="white-space: nowrap"
+      ></html:button>
+    </html:div>
+  </html:div>
+
+  <html:div
+    style="display: flex; align-items: center; gap: 10px; margin-top: 10px"
+  >
+    <html:button
+      type="button"
+      id="zotero-prefpane-__addonRef__-testConnection"
+      data-l10n-id="pref-test-connection"
+    ></html:button>
+    <html:span
+      id="zotero-prefpane-__addonRef__-connectionStatus"
+      style="font-size: 0.92em; line-height: 1.4; word-break: break-word"
+    ></html:span>
+  </html:div>
+</groupbox>
+
+<groupbox>
+  <label><html:h2 data-l10n-id="pref-section-translation"></html:h2></label>
+  <html:div
+    style="
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 12px;
+      align-items: center;
+    "
+  >
+    <html:label
+      for="zotero-prefpane-__addonRef__-defaultMode"
+      data-l10n-id="pref-default-mode"
+    ></html:label>
+    <menulist
+      native="true"
+      id="zotero-prefpane-__addonRef__-defaultMode"
+      preference="defaultMode"
+    >
+      <menupopup>
+        <menuitem value="fixed" data-l10n-id="pref-mode-fixed" />
+        <menuitem
+          value="reflow_bilingual"
+          data-l10n-id="pref-mode-reflow-bilingual"
+        />
+        <menuitem
+          value="bilingual_side"
+          data-l10n-id="pref-mode-bilingual-side"
+        />
+        <menuitem
+          value="reflow_translated"
+          data-l10n-id="pref-mode-reflow-translated"
+        />
+      </menupopup>
+    </menulist>
+
+    <html:label
+      for="zotero-prefpane-__addonRef__-targetLang"
+      data-l10n-id="pref-target-lang"
+    ></html:label>
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-targetLang"
+      preference="targetLang"
+      placeholder="简体中文"
+      style="width: 100%; box-sizing: border-box"
+    />
+
+    <html:label
+      for="zotero-prefpane-__addonRef__-ocrMode"
+      data-l10n-id="pref-ocr-mode"
+    ></html:label>
+    <menulist
+      native="true"
+      id="zotero-prefpane-__addonRef__-ocrMode"
+      preference="ocrMode"
+    >
+      <menupopup>
+        <menuitem value="auto" data-l10n-id="pref-ocr-auto" />
+        <menuitem value="ocr" data-l10n-id="pref-ocr-ocr" />
+        <menuitem value="txt" data-l10n-id="pref-ocr-txt" />
+      </menupopup>
+    </menulist>
+  </html:div>
+
+  <vbox style="margin-top: 8px">
+    <checkbox
+      id="zotero-prefpane-__addonRef__-skipReferences"
+      preference="skipReferences"
+      data-l10n-id="pref-skip-references"
+    />
+  </vbox>
+</groupbox>
+
+<groupbox>
+  <label><html:h2 data-l10n-id="pref-section-attachment"></html:h2></label>
+  <html:div
+    style="
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 12px;
+      align-items: center;
+    "
+  >
+    <html:label
+      for="zotero-prefpane-__addonRef__-attachMode"
+      data-l10n-id="pref-attach-mode"
+    ></html:label>
+    <menulist
+      native="true"
+      id="zotero-prefpane-__addonRef__-attachMode"
+      preference="attachMode"
+    >
+      <menupopup>
+        <menuitem value="import" data-l10n-id="pref-attach-import" />
+        <menuitem value="link" data-l10n-id="pref-attach-link" />
+      </menupopup>
+    </menulist>
+
+    <html:label
+      id="zotero-prefpane-__addonRef__-linkDirLabel"
+      for="zotero-prefpane-__addonRef__-linkDir"
+      data-l10n-id="pref-link-dir"
+    ></html:label>
+    <html:div
+      id="zotero-prefpane-__addonRef__-linkDirRow"
+      style="display: flex; gap: 6px; align-items: center"
+    >
+      <html:input
+        type="text"
+        id="zotero-prefpane-__addonRef__-linkDir"
+        preference="linkDir"
+        data-l10n-id="pref-link-dir-input"
+        style="flex: 1; box-sizing: border-box"
+      />
+      <html:button
+        type="button"
+        id="zotero-prefpane-__addonRef__-browseLinkDir"
+        data-l10n-id="pref-browse-folder"
+        style="white-space: nowrap"
+      ></html:button>
+    </html:div>
+
+    <html:label
+      for="zotero-prefpane-__addonRef__-autoTag"
+      data-l10n-id="pref-auto-tag"
+    ></html:label>
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-autoTag"
+      preference="autoTag"
+      data-l10n-id="pref-auto-tag-input"
+      style="width: 100%; box-sizing: border-box"
+    />
+  </html:div>
+
+  <vbox style="margin-top: 8px; gap: 4px">
+    <checkbox
+      id="zotero-prefpane-__addonRef__-autoOpen"
+      preference="autoOpen"
+      data-l10n-id="pref-auto-open"
+    />
+    <checkbox
+      id="zotero-prefpane-__addonRef__-attachNote"
+      preference="attachNote"
+      data-l10n-id="pref-attach-note"
+    />
+  </vbox>
+</groupbox>
+
+<vbox style="margin-top: 8px">
+  <html:label
+    data-l10n-id="pref-help"
+    data-l10n-args='{"time": "__buildTime__","name": "__addonName__","version":"__buildVersion__"}'
+    style="opacity: 0.65; font-size: 0.88em"
+  ></html:label>
+</vbox>

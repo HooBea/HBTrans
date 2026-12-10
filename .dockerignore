@@ -1,0 +1,33 @@
+# Secrets & local virtual environments (never bake into image)
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+activate.ps1
+
+# Client sub-projects
+desktop/
+zotero-plugin/
+
+# Runtime data, caches, test artifacts & samples
+data/
+webui_jobs/
+sample/
+test_sample/
+tests/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.xpi
+*.exe
+*.log
+
+# Python & Git metadata
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.git/
+.gitignore

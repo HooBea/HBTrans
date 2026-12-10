@@ -1,0 +1,16 @@
+# HBTrans Server Runtime Dependencies
+# PyTorch with CUDA is provided by the Docker base image (or install torch separately for bare-metal).
+mineru>=4.4.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.12
+python-dotenv>=1.0.0
+pydantic>=2.8.0
+openai>=1.50.0
+pymupdf>=1.25.0
+typst>=0.13.0
+ziamath>=0.11
+resvg_py>=0.4.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+httpx>=0.27.0
