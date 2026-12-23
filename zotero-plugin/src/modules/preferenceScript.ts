@@ -79,15 +79,48 @@ function formatApiError(err: unknown, serverUrl: string): string {
   return err instanceof Error ? err.message : String(err);
 }
 
+function syncVisibility(doc: Document): void {
+  const serverUrlInput = el<HTMLInputElement>(doc, "serverUrl");
+  const apiTokenInput = el<HTMLInputElement>(doc, "apiToken");
+  if (serverUrlInput) {
+    serverUrlInput.value = normalizeServerUrl(
+      String(getPref("serverUrl") || serverUrlInput.value || ""),
+    );
+  }
+  if (apiTokenInput && !apiTokenInput.value) {
+    apiTokenInput.value = String(getPref("apiToken") || "");
+  }
+}
+
 function bindPrefEvents(win: Window): void {
   const doc = win.document;
 
+  // Zotero core already writes `preference`-bound inputs on every keystroke;
+  // normalize the URL on commit so a stored value never loses its scheme and
+  // the translation flow cannot silently fall back to the 127.0.0.1 default.
+  const serverUrlInput = el<HTMLInputElement>(doc, "serverUrl");
+  if (serverUrlInput) {
+    serverUrlInput.addEventListener("change", () => {
+      const value = normalizeServerUrl(serverUrlInput.value);
+      serverUrlInput.value = value;
+      setPref("serverUrl", value);
+    });
+  }
+
+  const apiTokenInput = el<HTMLInputElement>(doc, "apiToken");
+  if (apiTokenInput) {
+    apiTokenInput.addEventListener("change", () => {
+      apiTokenInput.value = apiTokenInput.value.trim();
+      setPref("apiToken", apiTokenInput.value);
+    });
+  }
+  syncVisibility(doc);
+
   const toggleBtn = el<HTMLButtonElement>(doc, "toggleToken");
-  const tokenInput = el<HTMLInputElement>(doc, "apiToken");
-  if (toggleBtn && tokenInput) {
+  if (toggleBtn && apiTokenInput) {
     toggleBtn.addEventListener("click", () => {
-      const showing = tokenInput.type === "text";
-      tokenInput.type = showing ? "password" : "text";
+      const showing = apiTokenInput.type === "text";
+      apiTokenInput.type = showing ? "password" : "text";
       toggleBtn.textContent = showing
         ? getString("pref-token-show-label")
         : getString("pref-token-hide-label");
@@ -136,9 +169,23 @@ async function handleTestConnection(
   const serverUrlInput = el<HTMLInputElement>(doc, "serverUrl");
   const apiTokenInput = el<HTMLInputElement>(doc, "apiToken");
 
-  const rawUrl = serverUrlInput?.value ?? getPref("serverUrl");
+  // Prefer the value currently in the input, but fall back to the persisted
+  // preference if the field is empty (e.g. the pane has not synced yet).
+  const typedUrl = (serverUrlInput?.value || "").trim();
+  const rawUrl = typedUrl || String(getPref("serverUrl") || "");
   const serverUrl = normalizeServerUrl(rawUrl);
-  const apiToken = apiTokenInput?.value ?? getPref("apiToken") ?? "";
+  const typedToken = (apiTokenInput?.value || "").trim();
+  const apiToken = typedToken || String(getPref("apiToken") || "").trim();
+
+  // Persist what the user is testing so the translation flow uses the same
+  // endpoint instead of silently falling back to 127.0.0.1.
+  setPref("serverUrl", serverUrl);
+  if (serverUrlInput) {
+    serverUrlInput.value = serverUrl;
+  }
+  if (apiToken) {
+    setPref("apiToken", apiToken);
+  }
 
   testBtn.disabled = true;
   setStatusText(

@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from pdf_translator.render_fixed import FIXED_CSS, _resolve_fixed_fonts
+from server.__main__ import _create_listen_sockets, resolve_listen_hosts
 from server.app import create_app
 from server.models import TaskRecord
 from server.storage import ServerSettings, TaskStore, now_iso
@@ -574,6 +575,49 @@ class HBTransServerAPITests(unittest.TestCase):
                 self.assertIn("url('uming.ttc')", css)
                 self.assertIn("url('NotoSansCJK-Bold.ttc')", css)
                 self.assertEqual(len(dirs), 2)
+
+    def test_lan_host_also_listens_on_loopback(self) -> None:
+        # Binding only to a LAN IP leaves 127.0.0.1 refused; the launcher must
+        # add the loopback address so local clients (desktop/Zotero) keep working.
+        self.assertEqual(resolve_listen_hosts("192.168.1.50"), ["192.168.1.50", "127.0.0.1"])
+        self.assertEqual(resolve_listen_hosts("127.0.0.1"), ["127.0.0.1"])
+        self.assertEqual(resolve_listen_hosts("0.0.0.0"), ["0.0.0.0"])
+        self.assertEqual(resolve_listen_hosts("localhost"), ["localhost"])
+        self.assertEqual(resolve_listen_hosts(""), ["127.0.0.1"])
+
+        # When a concrete LAN address is used, both the LAN IP and loopback
+        # must accept connections on the same port.
+        import socket
+
+        lan_ip = None
+        try:
+            probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            probe.connect(("10.255.255.255", 1))
+            lan_ip = probe.getsockname()[0]
+            probe.close()
+        except OSError:
+            pass
+        if not lan_ip or lan_ip.startswith("127."):
+            self.skipTest("no non-loopback IPv4 address available")
+
+        hosts = resolve_listen_hosts(lan_ip)
+        # Find a free port, then bind both hosts on it via the production helper.
+        with socket.socket() as tmp_sock:
+            tmp_sock.bind(("127.0.0.1", 0))
+            port = tmp_sock.getsockname()[1]
+
+        sockets = _create_listen_sockets(hosts, port)
+        try:
+            self.assertEqual([s.getsockname()[0] for s in sockets], hosts)
+            # uvicorn's create_server(sock=...) performs listen(); mirror that here.
+            for sock in sockets:
+                sock.listen(8)
+            for host in hosts:
+                client = socket.create_connection((host, port), timeout=3)
+                client.close()
+        finally:
+            for sock in sockets:
+                sock.close()
 
 
 if __name__ == "__main__":

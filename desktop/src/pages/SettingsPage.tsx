@@ -206,8 +206,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
       ...settings,
       profiles: updatedProfiles,
       localEngineDir: localEngineDir.trim(),
-      localHost: localHost.trim() || '127.0.0.1',
-      localPort: Number(localPort) || 18765,
+      localHost: hostOrDefault(localHost),
+      localPort: portOrDefault(localPort),
     });
     onToast('success', '已保存连接配置');
     await onRefreshHealth();
@@ -248,13 +248,58 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     }
   };
 
+  const hostOrDefault = (value: string) => value.trim() || '127.0.0.1';
+  const portOrDefault = (value: number) => Number(value) || 18765;
+  const buildLocalUrl = (hostValue: string, portValue: number) =>
+    `http://${hostOrDefault(hostValue)}:${portOrDefault(portValue)}`;
+
+  // In 本机引擎模式 the profile URL is derived from 监听地址/端口. Keeping it
+  // aligned prevents the client from still calling 127.0.0.1 after the engine
+  // was bound to a LAN IP.
+  const handleLocalHostChange = (value: string) => {
+    setLocalHost(value);
+    if (profileMode === 'local') {
+      setProfileUrl(buildLocalUrl(value, localPort));
+    }
+  };
+
+  const handleLocalPortChange = (value: number) => {
+    setLocalPort(value);
+    if (profileMode === 'local') {
+      setProfileUrl(buildLocalUrl(localHost, value));
+    }
+  };
+
   const handleStartLocalBackend = async () => {
     if (!window.hbtrans) return;
     setBackendBusy(true);
     setShowBackendLogs(true);
     try {
-      const host = localHost.trim() || '127.0.0.1';
-      const port = Number(localPort) || 18765;
+      const host = hostOrDefault(localHost);
+      const port = portOrDefault(localPort);
+      const localUrl = buildLocalUrl(host, port);
+      const activeUrl = (activeProfile.url || '').trim().replace(/\/+$/, '');
+      const shouldSyncProfileUrl = profileMode === 'local' && activeUrl !== localUrl;
+      if (shouldSyncProfileUrl) {
+        setProfileUrl(localUrl);
+        const updatedProfiles = settings.profiles.map((p) =>
+          p.id === activeProfile.id ? { ...p, mode: 'local' as ServerMode, url: localUrl } : p,
+        );
+        await onSaveSettings({
+          ...settings,
+          profiles: updatedProfiles,
+          localEngineDir: localEngineDir.trim(),
+          localHost: host,
+          localPort: port,
+        });
+      } else if (localEngineDir.trim() !== settings.localEngineDir || host !== settings.localHost || port !== settings.localPort) {
+        await onSaveSettings({
+          ...settings,
+          localEngineDir: localEngineDir.trim(),
+          localHost: host,
+          localPort: port,
+        });
+      }
       const st = await window.hbtrans.startLocalBackend(
         localEngineDir.trim(),
         host,
@@ -373,9 +418,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 className={`segmented-btn ${profileMode === 'local' ? 'active' : ''}`}
                 onClick={() => {
                   setProfileMode('local');
-                  if (!profileUrl.includes('127.0.0.1') && !profileUrl.includes('localhost')) {
-                    setProfileUrl(`http://${localHost}:${localPort}`);
-                  }
+                  // Always follow the configured listen address/port so the
+                  // client does not stay pinned to 127.0.0.1 after the engine
+                  // was bound to a LAN IP.
+                  setProfileUrl(buildLocalUrl(localHost, localPort));
                 }}
               >
                 <Laptop size={12} style={{ marginRight: 5, verticalAlign: '-2px' }} />
@@ -632,7 +678,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                     <input
                       className="input input-mono"
                       value={localHost}
-                      onChange={(e) => setLocalHost(e.target.value)}
+                      onChange={(e) => handleLocalHostChange(e.target.value)}
                     />
                   </div>
                   <div>
@@ -641,7 +687,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                       className="input input-mono"
                       type="number"
                       value={localPort}
-                      onChange={(e) => setLocalPort(Number(e.target.value))}
+                      onChange={(e) => handleLocalPortChange(Number(e.target.value))}
                     />
                   </div>
                 </div>
