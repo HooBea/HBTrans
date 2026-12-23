@@ -37,8 +37,8 @@ This file is the single source of truth shared by:
   "version": "1.0.1",
   "auth_required": false,
   "gpu_available": true,
-  "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
-  "default_model": "minimax-m4",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "default_model": "your-model-name",
   "default_target_lang": "简体中文",
   "queue_pending": 0,
   "queue_running": 0,
@@ -50,8 +50,8 @@ This file is the single source of truth shared by:
 Returns current server defaults (never exposes raw `api_key`):
 ```json
 {
-  "base_url": "https://hoobea.cn/v1",
-  "model": "minimax-m4",
+  "base_url": "https://your-llm-gateway.example.com/v1",
+  "model": "your-model-name",
   "target_lang": "简体中文",
   "concurrency": 4,
   "temperature": 0.2,
@@ -62,7 +62,7 @@ Returns current server defaults (never exposes raw `api_key`):
   "mineru_tier": "standard",
   "mineru_ocr_mode": "auto",
   "api_key_configured": true,
-  "api_key_preview": "wb-_***7Mr",
+  "api_key_preview": "sk-a***xyz",
   "allow_local_path": true
 }
 ```
