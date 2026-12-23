@@ -133,7 +133,7 @@ class HBTransServerAPITests(unittest.TestCase):
                 self.assertIn(key, body)
             self.assertEqual(body["status"], "ok")
             self.assertEqual(body["service"], "HBTrans")
-            self.assertEqual(body["version"], "1.0.0")
+            self.assertEqual(body["version"], "1.0.1")
             self.assertTrue(body["auth_required"])
             self.assertIsInstance(body["gpu_available"], bool)
             self.assertEqual(body["queue_pending"], 0)

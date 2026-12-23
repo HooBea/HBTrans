@@ -39,7 +39,7 @@ VALID_OCR_MODES: frozenset[str] = frozenset({"auto", "ocr", "txt"})
 class HealthResponse(BaseModel):
     status: str = "ok"
     service: str = "HBTrans"
-    version: str = "1.0.0"
+    version: str = "1.0.1"
     auth_required: bool = False
     gpu_available: bool = False
     gpu_name: str | None = None

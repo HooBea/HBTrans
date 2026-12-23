@@ -1,7 +1,7 @@
 {
   "name": "zotero-hbtrans",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HBTrans Academic PDF Translation & Typesetting Plugin for Zotero 8/9/10",
   "config": {
     "addonName": "HBTrans",

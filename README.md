@@ -205,8 +205,8 @@ Copy-Item .env.example .env
 
 直接前往本仓库的 **[Releases 页面](https://github.com/HooBea/HBTrans/releases)** 下载对应版本的成品安装包：
 
-- `HBTrans-Setup-1.0.0.exe`：Windows x64 桌面客户端安装版
-- `HBTrans-Portable-1.0.0.exe`：Windows x64 桌面客户端绿色便携版（免安装）
+- `HBTrans-Setup-1.0.1.exe`：Windows x64 桌面客户端安装版
+- `HBTrans-Portable-1.0.1.exe`：Windows x64 桌面客户端绿色便携版（免安装）
 - `zotero-hbtrans.xpi`：Zotero 8 / 9 / 10 插件安装包
 
 ### 1. HBTrans 桌面客户端连接步骤

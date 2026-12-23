@@ -226,7 +226,7 @@ async function handleTestConnection(
 
     const message = getString("test-conn-ok", {
       args: {
-        version: health.version || "1.0.0",
+        version: health.version || "1.0.1",
         gpu: gpuLabel,
         model: modelLabel,
         running: health.queue_running ?? 0,

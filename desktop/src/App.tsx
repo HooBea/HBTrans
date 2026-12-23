@@ -368,7 +368,7 @@ export const App: React.FC = () => {
         onRefreshHealth={() => void refreshHealth()}
         effectiveTheme={effectiveTheme}
         onToggleTheme={handleToggleTheme}
-        appVersion={appInfo?.version || '1.0.0'}
+        appVersion={appInfo?.version || '1.0.1'}
       />
 
       <main className="main-area">

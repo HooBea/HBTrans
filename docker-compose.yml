@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: hbtrans-server:1.0.0
+    image: hbtrans-server:1.0.1
     container_name: hbtrans-server
     restart: unless-stopped
     ports:

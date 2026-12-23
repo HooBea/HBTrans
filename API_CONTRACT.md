@@ -34,7 +34,7 @@ This file is the single source of truth shared by:
 {
   "status": "ok",
   "service": "HBTrans",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "auth_required": false,
   "gpu_available": true,
   "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
